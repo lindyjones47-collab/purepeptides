@@ -630,7 +630,7 @@ body.overlay-open .wa-float,body.menu-open .wa-float{opacity:0;transform:scale(.
       <div class="hsbg"><svg width="100%" height="100%" viewBox="0 0 1440 480" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="hg2" cx="50%" cy="50%"><stop offset="0%" stop-color="#0077b6" stop-opacity=".4"/><stop offset="100%" stop-color="#0d1b2a" stop-opacity="0"/></radialGradient></defs><rect width="1440" height="480" fill="#0d1b2a"/><rect width="1440" height="480" fill="url(#hg2)"/><g stroke="#1a3a5a" stroke-width=".6" opacity=".5"><line x1="0" y1="480" x2="500" y2="0"/><line x1="300" y1="480" x2="800" y2="0"/><line x1="600" y1="480" x2="1100" y2="0"/><line x1="900" y1="480" x2="1400" y2="0"/></g></svg></div>
       <div class="hsc"><div class="hst">
         <div class="hpill">🚚 <span data-i18n="heroPill2">Logistics Excellence</span></div>
-        <h1 class="hh1"><s style="text-decoration-color:#00c8b4;opacity:.6">Same Day</s><br>Dispatch,<br><em data-i18n="hero2_em">Order before 3pm</em></h1>
+        <h2 class="hh1"><s style="text-decoration-color:#00c8b4;opacity:.6">Same Day</s><br>Dispatch,<br><em data-i18n="hero2_em">Order before 3pm</em></h2>
         <p class="hsub" data-i18n="hero2_sub">Order by 3 PM (Mon-Fri) for Same-Day Dispatch.</p>
         <p class="hbody" data-i18n="hero2_body">Timely, Secure, and Discreet Packaging for Your Research Essentials</p>
         <div class="hbtns"><a href="#products" class="bt-teal"><span data-i18n="shopNow">Shop Now</span> →</a><a href="delivery.html" class="bt-ghost" data-i18n="deliveryInfo">Delivery Info</a></div>
@@ -640,7 +640,7 @@ body.overlay-open .wa-float,body.menu-open .wa-float{opacity:0;transform:scale(.
       <div class="hsbg"><svg width="100%" height="100%" viewBox="0 0 1440 480" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="hg3" cx="60%" cy="40%"><stop offset="0%" stop-color="#00c8b4" stop-opacity=".2"/><stop offset="100%" stop-color="#0d1b2a" stop-opacity="0"/></radialGradient></defs><rect width="1440" height="480" fill="#0d1b2a"/><rect width="1440" height="480" fill="url(#hg3)"/><g opacity=".1"><circle cx="720" cy="240" r="300" stroke="#00c8b4" stroke-width="1" fill="none"/><circle cx="720" cy="240" r="220" stroke="#00c8b4" stroke-width="1" fill="none"/><circle cx="720" cy="240" r="140" stroke="#00c8b4" stroke-width="1" fill="none"/></g></svg></div>
       <div class="hsc"><div class="hst">
         <div class="hpill">⚡ <span data-i18n="heroPill3">Lightning Fast Shipping</span></div>
-        <h1 class="hh1" data-i18n-html="hero3_h">Need It<br><em>Fast?</em></h1>
+        <h2 class="hh1" data-i18n-html="hero3_h">Need It<br><em>Fast?</em></h2>
         <p class="hsub" data-i18n="hero3_sub">We Ship the Same Day When You Order Before 3PM!</p>
         <p class="hbody" data-i18n="hero3_body">Tracked, insured and discreet packaging guaranteed.</p>
         <div class="hbtns"><a href="#products" class="bt-teal"><span data-i18n="shopNow2">Shop Now</span> →</a><a href="order-status.html" class="bt-ghost" data-i18n="trackOrder">Track My Order</a></div>
@@ -983,7 +983,7 @@ function updateCart(){
   }
   const b=document.getElementById('cartBody');
   if(!items.length){b.innerHTML='<div class="empty"><svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><p style="font-size:16px;font-weight:600;margin-bottom:6px">'+t('cartEmpty')+'</p><p style="font-size:13px;color:#a0b4c8">'+t('cartEmptySub')+'</p></div>';}
-  else{b.innerHTML=items.map(i=>'<div class="citem"><div class="ci-img"><img src="'+i.product.img+'"></div><div style="flex:1"><div class="ci-nm">'+i.product.name+'</div><div class="ci-pr">'+fmt(i.product.priceGBP*i.qty)+'</div><div class="ci-q"><button class="qb" onclick="chQty('+i.product.id+',-1)">−</button><span class="qv">'+i.qty+'</span><button class="qb" onclick="chQty('+i.product.id+',1)">+</button></div></div><button class="ci-rm" onclick="rmCart('+i.product.id+')">✕</button></div>').join('');}
+  else{b.innerHTML=items.map(i=>'<div class="citem"><div class="ci-img"><img src="'+i.product.img+'" alt="'+i.product.name+'"></div><div style="flex:1"><div class="ci-nm">'+i.product.name+'</div><div class="ci-pr">'+fmt(i.product.priceGBP*i.qty)+'</div><div class="ci-q"><button class="qb" onclick="chQty('+i.product.id+',-1)">−</button><span class="qv">'+i.qty+'</span><button class="qb" onclick="chQty('+i.product.id+',1)">+</button></div></div><button class="ci-rm" onclick="rmCart('+i.product.id+')">✕</button></div>').join('');}
 }
 
 function toggleWishItem(id){const p=PRODUCTS.find(x=>x.id===id);if(wish.has(id)){wish.delete(id);toast(t('removedWish'),'♡');}else{wish.add(id);toast(p.name+' '+t('savedWish'),'♥');}
@@ -993,7 +993,7 @@ function toggleWishItem(id){const p=PRODUCTS.find(x=>x.id===id);if(wish.has(id))
 function renderWish(){const b=document.getElementById('wishBody');
   if(!wish.size){b.innerHTML='<div class="empty"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><p style="font-size:16px;font-weight:600;margin-bottom:6px">'+t('wishEmpty')+'</p><p style="font-size:13px;color:#a0b4c8">'+t('wishEmptySub')+'</p></div>';return;}
   const items=[...wish].map(id=>PRODUCTS.find(x=>x.id===id)).filter(Boolean);
-  b.innerHTML=items.map(p=>'<div class="citem"><div class="ci-img"><img src="'+p.img+'"></div><div style="flex:1"><div class="ci-nm">'+p.name+'</div><div class="ci-pr">'+fmt(p.priceGBP)+'</div><button class="bt-atc" style="margin-top:6px;padding:7px 12px;font-size:11px;border-radius:6px" onclick="addCart('+p.id+',1);toggleWish()">'+t('addToCart')+'</button></div><button class="ci-rm" onclick="toggleWishItem('+p.id+')">✕</button></div>').join('');}
+  b.innerHTML=items.map(p=>'<div class="citem"><div class="ci-img"><img src="'+p.img+'" alt="'+p.name+'"></div><div style="flex:1"><div class="ci-nm">'+p.name+'</div><div class="ci-pr">'+fmt(p.priceGBP)+'</div><button class="bt-atc" style="margin-top:6px;padding:7px 12px;font-size:11px;border-radius:6px" onclick="addCart('+p.id+',1);toggleWish()">'+t('addToCart')+'</button></div><button class="ci-rm" onclick="toggleWishItem('+p.id+')">✕</button></div>').join('');}
 
 function openModal(id){mProd=PRODUCTS.find(x=>x.id===id);if(!mProd)return;mQty=1;const p=mProd,out=p.stock==='Out Of Stock',pre=p.stock==='Pre-Order';
   document.getElementById('mbody').innerHTML='<div class="mimg"><img src="'+p.img+'" alt="'+p.name+'"></div><div class="minfo"><div class="mbr">'+badgeHTML(p)+'<span class="pb" style="background:#0077b6">Research Grade</span></div><div class="mnm">'+p.name+'</div><div class="mmol">'+(p.mol||'Molecular Formula: N/A')+'</div><div class="mpr"><small>'+t('from')+' </small>'+fmt(p.priceGBP)+'</div><div class="mstk"><span class="sdot '+(out?'out':pre?'pre':'')+'"></span> '+p.stock+'</div><p class="mds">'+(p.desc||'')+' Manufactured in our state-of-the-art facility with &gt;99% purity. For research use only.</p><div class="mqr"><span class="mql">Quantity:</span><div class="mqc"><button class="mqb" onclick="mAdj(-1)">−</button><input class="mqv" id="mqv" value="1" readonly><button class="mqb" onclick="mAdj(1)">+</button></div></div><button class="matc" '+(out?'disabled style="background:#6b7e96"':'')+' onclick="addCart('+p.id+',mQty);closeModal()">'+(out?t('outStock'):t('addToCart')+' — '+fmt(p.priceGBP))+'</button><p class="mnote">'+t('mNote')+'</p></div>';
@@ -1028,7 +1028,7 @@ function switchBlog(el,t){document.querySelectorAll('.btab').forEach(x=>x.classL
 const si=document.getElementById('searchInput'),sr=document.getElementById('searchResults');
 si.addEventListener('input',function(){const q=this.value.trim().toLowerCase();if(q.length<2){sr.classList.remove('open');return;}
   const hits=PRODUCTS.filter(p=>p.name.toLowerCase().includes(q)||(p.mol||'').toLowerCase().includes(q)).slice(0,7);
-  sr.innerHTML=hits.length?hits.map(p=>'<div class="sr-it" onclick="openModal('+p.id+');sr.classList.remove(\'open\');si.value=\'\'"><div class="sr-th"><img src="'+p.img+'"></div><div><div class="sr-nm">'+p.name+'</div><div class="sr-pr">'+fmt(p.priceGBP)+'</div></div></div>').join(''):'<div class="sr-none">'+t('noResults')+' "'+q+'"</div>';
+  sr.innerHTML=hits.length?hits.map(p=>'<div class="sr-it" onclick="openModal('+p.id+');sr.classList.remove(\'open\');si.value=\'\'"><div class="sr-th"><img src="'+p.img+'" alt="'+p.name+'"></div><div><div class="sr-nm">'+p.name+'</div><div class="sr-pr">'+fmt(p.priceGBP)+'</div></div></div>').join(''):'<div class="sr-none">'+t('noResults')+' "'+q+'"</div>';
   sr.classList.add('open');});
 document.addEventListener('click',e=>{if(!e.target.closest('.srch'))sr.classList.remove('open');});
 function doSearch(){si.dispatchEvent(new Event('input'));si.focus();}
