@@ -86,6 +86,10 @@
           <div class="field full"><label>Order notes (optional)</label><textarea name="notes" placeholder="Anything we should know about your order or delivery..."></textarea></div>
         </div>
         <button type="submit" class="btn-primary btn-block">Place Order →</button>
+        <div class="min-note" id="coFail" role="alert" style="display:none">
+          <strong>Your order has not been confirmed.</strong> We could not send order <strong id="failRef"></strong> to our team. Please send it to us on WhatsApp, or email <a href="mailto:sales@europemeds.com" style="color:inherit;font-weight:700">sales@europemeds.com</a>. Your cart is saved, so you can also try again.
+          <a id="failWa" class="wa-start" style="text-decoration:none;margin-top:10px" href="#" target="_blank" rel="noopener">Send order on WhatsApp</a>
+        </div>
         <p style="font-size:11.5px;color:var(--gray);text-align:center;margin-top:12px">🔒 Your details are only used to process and deliver your order. See our <a href="privacy.html" style="color:var(--blue)">Privacy Policy</a>.</p>
       </form>
     </div>
@@ -112,7 +116,7 @@
     <h2 style="font-family:'DM Serif Display',serif;font-size:24px;color:var(--navy);margin-bottom:10px">Order Received!</h2>
     <p style="color:#46586b;font-size:14px;line-height:1.65;margin-bottom:14px">Thank you for your order, <strong id="okName">researcher</strong>. Your order reference is <strong id="okRef">#PP-000000</strong>.</p>
     <p style="color:#46586b;font-size:14px;line-height:1.65;margin-bottom:14px">Our team will contact you shortly via <strong>email or WhatsApp</strong> with the <strong><span id="okPay">Bank Transfer</span></strong> payment details required to complete your purchase. Your order will be processed once payment has been received.</p>
-    <p style="background:#eef4fb;border-radius:10px;padding:11px 14px;color:#46586b;font-size:12.5px;line-height:1.55;margin-bottom:18px">📧 A confirmation receipt has been emailed to you. If it doesn't arrive within a few minutes, please check your <strong>spam / junk</strong> folder.</p>
+    <p style="background:#eef4fb;border-radius:10px;padding:11px 14px;color:#46586b;font-size:12.5px;line-height:1.55;margin-bottom:18px">📧 A confirmation receipt is on its way to your email. If it doesn't arrive within a few minutes, please check your <strong>spam / junk</strong> folder.</p>
     <a id="okWa" class="wa-start" style="text-decoration:none;margin-bottom:10px" href="#" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.6.2-.2.3-.7.9-.8 1-.2.2-.3.2-.6.1-1.7-.9-2.9-1.5-4-3.5-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.5C10 8.5 9.5 7.1 9.3 6.6c-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.3.3-1 .9-1 2.3s1 2.7 1.2 2.9c.1.2 2 3.1 5 4.3 1.8.8 2.5.9 3.4.7.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.1-1.4 0-.1-.2-.2-.5-.3z"/></svg>
       Confirm via WhatsApp
@@ -139,21 +143,24 @@
 const CUR={GBP:{s:'£',r:1},EUR:{s:'€',r:1.17},USD:{s:'$',r:1.26}};
 const MIN_ORDER_EUR=100; // minimum order value in euros
 function eurShort(v){return '€'+v.toFixed(2);}
-let cart={},curC='GBP';
-try{const s=JSON.parse(localStorage.getItem('pp_cart')||'{}');cart=s.items||{};curC=s.cur||'GBP';}catch(e){}
-function fmt(g){const c=CUR[curC]||CUR.GBP;return c.s+(g*c.r).toFixed(2);}
+let cart={},curC='GBP',curSet=false,sending=false,pendingRef=null;
+try{const s=JSON.parse(localStorage.getItem('pp_cart')||'{}');cart=s.items||{};curC=CUR[s.cur]?s.cur:'GBP';curSet=!!s.curSet;}catch(e){}
+function eurPrice(p){return p.priceEUR||p.priceGBP*CUR.EUR.r;}
+function unit(p){return curC==='EUR'?eurPrice(p):p.priceGBP*CUR[curC].r;}
+function cartTotal(){return Object.values(cart).reduce((s,i)=>s+unit(i.product)*i.qty,0);}
+function cartEurTotal(){return Object.values(cart).reduce((s,i)=>s+eurPrice(i.product)*i.qty,0);}
+function fmt(v){return CUR[curC].s+v.toFixed(2);} // v is already in the selected currency
 function renderSummary(){
   const items=Object.values(cart);const box=document.getElementById('sumItems');
   if(!items.length){box.innerHTML='<div class="empty-cart">Your cart is empty.<br><a href="index.html#products" style="color:var(--blue);font-weight:700">Browse products →</a></div>';document.getElementById('sumTotal').textContent=fmt(0);return;}
-  let total=0;
-  box.innerHTML=items.map(i=>{total+=i.product.priceGBP*i.qty;return '<div class="sum-row"><span class="nm">'+i.product.name+' × '+i.qty+'</span><span class="pr">'+fmt(i.product.priceGBP*i.qty)+'</span></div>';}).join('');
-  document.getElementById('sumTotal').textContent=fmt(total);
-  updateMinNote(total);
+  box.innerHTML=items.map(i=>'<div class="sum-row"><span class="nm">'+i.product.name+' × '+i.qty+'</span><span class="pr">'+fmt(unit(i.product)*i.qty)+'</span></div>').join('');
+  document.getElementById('sumTotal').textContent=fmt(cartTotal());
+  updateMinNote();
 }
-function updateMinNote(total){
-  const eur=total*CUR.EUR.r, note=document.getElementById('coMinNote'), btn=document.querySelector('#coForm button[type="submit"]');
+function updateMinNote(){
+  const eur=cartEurTotal(), note=document.getElementById('coMinNote'), btn=document.querySelector('#coForm button[type="submit"]');
   if(!note)return;
-  if(total>0 && eur<MIN_ORDER_EUR){
+  if(eur>0 && eur<MIN_ORDER_EUR){
     note.innerHTML='⚠️ Minimum order is <strong>€100</strong>. Add <strong>'+eurShort(MIN_ORDER_EUR-eur)+'</strong> more to place your order.';
     note.style.display='block';
     if(btn){btn.classList.add('btn-disabled');}
@@ -166,6 +173,7 @@ renderSummary();
 function orderRef(){return '#PP-'+Math.floor(100000+Math.random()*900000);}
 document.getElementById('coForm').addEventListener('submit',function(e){
   e.preventDefault();
+  if(sending)return;
   let ok=true;
   this.querySelectorAll('[required]').forEach(f=>{
     const bad=!f.value.trim()||(f.type==='email'&&!/^[^@]+@[^@]+\.[^@]+$/.test(f.value));
@@ -174,26 +182,27 @@ document.getElementById('coForm').addEventListener('submit',function(e){
   });
   if(!ok)return;
   if(!Object.keys(cart).length){alert('Your cart is empty. Please add products before checking out.');return;}
-  let totalGBP=0;Object.values(cart).forEach(i=>totalGBP+=i.product.priceGBP*i.qty);
-  if(totalGBP*CUR.EUR.r<MIN_ORDER_EUR){
-    updateMinNote(totalGBP);
+  if(cartEurTotal()<MIN_ORDER_EUR){
+    updateMinNote();
     document.getElementById('coMinNote').scrollIntoView({behavior:'smooth',block:'center'});
     return;
   }
   const fd=new FormData(this);
-  const ref=orderRef();
+  const ref=pendingRef||(pendingRef=orderRef()); // a retry keeps the same reference
   const payMethod=fd.get('payment')||'Bank Transfer';
   const items=Object.values(cart).map(i=>i.product.name+' x'+i.qty).join(', ');
-  const itemsDetailed=Object.values(cart).map(i=>'• '+i.product.name+'  ×'+i.qty+'  = '+fmt(i.product.priceGBP*i.qty)).join('\n');
-  let total=0;Object.values(cart).forEach(i=>total+=i.product.priceGBP*i.qty);
+  const itemsDetailed=Object.values(cart).map(i=>'• '+i.product.name+'  ×'+i.qty+'  = '+fmt(unit(i.product)*i.qty)).join('\n');
+  const total=cartTotal();
   const fullName=(fd.get('firstName')+' '+fd.get('lastName')).trim();
   document.getElementById('okName').textContent=fd.get('firstName')||'researcher';
   document.getElementById('okRef').textContent=ref;
   const okPayEl=document.getElementById('okPay');if(okPayEl)okPayEl.textContent=payMethod;
-  const waMsg='Hello PurePeptides! I have placed order '+ref+'. Name: '+fullName+'. Items: '+items+'. Total: '+fmt(total)+'. Payment method: '+payMethod+'. Please send the payment details.';
-  document.getElementById('okWa').href='https://wa.me/33758563517?text='+encodeURIComponent(waMsg);
-  // Email the order to the shop (FormSubmit - free, no backend). Fire-and-forget.
-  try{
+  const waDetails=' Name: '+fullName+'. Items: '+items+'. Total: '+fmt(total)+'. Payment method: '+payMethod+'. Please send the payment details.';
+  const waLink=m=>'https://wa.me/33758563517?text='+encodeURIComponent(m+waDetails);
+  document.getElementById('okWa').href=waLink('Hello PurePeptides! I have placed order '+ref+'.');
+  document.getElementById('failWa').href=waLink('Hello PurePeptides! The website could not send my order '+ref+', so I am sending it here.');
+  document.getElementById('failRef').textContent=ref;
+  // Email the order to the shop (FormSubmit). The order only counts as received once FormSubmit accepts it.
     const custEmail=fd.get('email')||'';
     const addr=[fd.get('addr1'),fd.get('addr2'),fd.get('city'),fd.get('zip'),fd.get('country')].filter(x=>x&&x.trim()).join(', ');
     // Personalised receipt sent automatically to the customer (FormSubmit autoresponder)
@@ -216,8 +225,11 @@ document.getElementById('coForm').addEventListener('submit',function(e){
       'Questions? Just reply to this email, or message us on WhatsApp at +33 7 58 56 35 17.\n\n'+
       'PurePeptides — Research Grade · Est. 2012\n'+
       'For research use only. Not for human consumption.';
+    const btn=this.querySelector('button[type="submit"]'),btnText=btn.textContent,fail=document.getElementById('coFail');
+    fail.style.display='none';sending=true;btn.disabled=true;btn.textContent='Sending your order…';
+    const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),20000);
     fetch('https://formsubmit.co/ajax/sales@europemeds.com',{
-      method:'POST',
+      method:'POST',signal:ctl.signal,
       headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify({
         _subject:'🧪 New Order '+ref+' — PurePeptides',
@@ -236,18 +248,22 @@ document.getElementById('coForm').addEventListener('submit',function(e){
         'Order Total':fmt(total),
         'Order Notes':fd.get('notes')||'—'
       })
-    }).catch(function(){/* network error: order still saved + WhatsApp fallback available */});
-  }catch(e){}
+    }).then(r=>r.json()).then(j=>{if(String(j.success)!=='true')throw new Error(j.message||'not accepted');}) // failures come back as HTTP 200 with success:"false"
+    .then(orderSent,orderFailed).finally(()=>{clearTimeout(timer);sending=false;btn.disabled=false;btn.textContent=btnText;});
+  function orderFailed(){fail.style.display='block';fail.scrollIntoView({behavior:'smooth',block:'center'});} // cart is kept so the customer can retry
+  function orderSent(){
   // Save order + clear cart
   try{
     const orders=JSON.parse(localStorage.getItem('pp_orders')||'{}');
     orders[ref]={ref,date:new Date().toISOString(),name:fullName,email:fd.get('email'),items,total:fmt(total),payment:payMethod,status:'received'};
     localStorage.setItem('pp_orders',JSON.stringify(orders));
     localStorage.setItem('pp_last_order',ref);
-    localStorage.setItem('pp_cart',JSON.stringify({items:{},cur:curC}));
+    localStorage.setItem('pp_cart',JSON.stringify({items:{},cur:curC,curSet}));
     cart={};renderSummary();
   }catch(e){}
+  pendingRef=null;
   document.getElementById('ok').style.display='flex';
+  }
 });
 </script>
 </body></html>
