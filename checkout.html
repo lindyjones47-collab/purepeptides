@@ -39,7 +39,7 @@
   <div>
     <div class="form-card">
       <h2 style="font-family:'DM Serif Display',serif;font-size:22px;color:var(--navy);margin-bottom:6px">Delivery Details</h2>
-      <p style="color:var(--gray);font-size:13.5px;margin-bottom:22px">Enter your shipping information below. After you place your order, our team will contact you by email or WhatsApp with bank payment details to complete your purchase.</p>
+      <p style="color:var(--gray);font-size:13.5px;margin-bottom:22px">Enter your shipping information below. Your order then opens in WhatsApp, ready to send to our team. We reply there with the payment details.</p>
       <form id="coForm" novalidate>
         <div class="form-row">
           <div class="field"><label>First name *</label><input name="firstName" required><span class="err-msg">Required</span></div>
@@ -61,7 +61,7 @@
         </div>
         <div class="form-row">
           <div class="field"><label>Country *</label><input name="country" required><span class="err-msg">Required</span></div>
-          <div class="field"><label>Preferred contact</label><select name="contactPref"><option>Email</option><option>WhatsApp</option><option>Either</option></select></div>
+          <div class="field"><label>Preferred contact</label><select name="contactPref"><option>WhatsApp</option><option>Email</option><option>Either</option></select></div>
         </div>
         <div class="form-row">
           <div class="field full">
@@ -85,12 +85,8 @@
         <div class="form-row">
           <div class="field full"><label>Order notes (optional)</label><textarea name="notes" placeholder="Anything we should know about your order or delivery..."></textarea></div>
         </div>
-        <button type="submit" class="btn-primary btn-block">Place Order →</button>
-        <div class="min-note" id="coFail" role="alert" style="display:none">
-          <strong>Your order has not been confirmed.</strong> We could not send order <strong id="failRef"></strong> to our team. Please send it to us on WhatsApp, or email <a href="mailto:sales@europemeds.com" style="color:inherit;font-weight:700">sales@europemeds.com</a>. Your cart is saved, so you can also try again.
-          <a id="failWa" class="wa-start" style="text-decoration:none;margin-top:10px" href="#" target="_blank" rel="noopener">Send order on WhatsApp</a>
-        </div>
-        <p style="font-size:11.5px;color:var(--gray);text-align:center;margin-top:12px">🔒 Your details are only used to process and deliver your order. See our <a href="privacy.html" style="color:var(--blue)">Privacy Policy</a>.</p>
+        <button type="submit" class="btn-primary btn-block">Send order on WhatsApp →</button>
+        <p style="font-size:11.5px;color:var(--gray);text-align:center;margin-top:12px">🔒 Your order is sent through WhatsApp. Your details are only used to process and deliver it. See our <a href="privacy.html" style="color:var(--blue)">Privacy Policy</a>.</p>
       </form>
     </div>
   </div>
@@ -102,7 +98,7 @@
       <div class="min-note" id="coMinNote" style="display:none"></div>
       <div class="pay-banner">
         <strong>💳 Payment Information</strong>
-        We accept <strong>Bank Transfer</strong>, <strong>USDT</strong> and <strong>Bitcoin</strong>. Choose your method in the form. After checkout, our team will contact you via email or WhatsApp with the payment details for your selected method. Your order is processed once payment has been received.
+        We accept <strong>Bank Transfer</strong>, <strong>USDT</strong> and <strong>Bitcoin</strong>. Choose your method in the form. Once you send your order on WhatsApp, we reply there with the payment details for your selected method. Your order is processed once payment has been received.
       </div>
       <a href="index.html#products" class="btn-dark btn-block" style="display:block;text-align:center;margin-top:14px;text-decoration:none">← Continue Shopping</a>
     </div>
@@ -112,16 +108,25 @@
 <!-- Confirmation overlay -->
 <div class="co-confirm" id="ok" style="position:fixed;inset:0;z-index:620;display:none;align-items:center;justify-content:center;background:rgba(13,27,42,.75);backdrop-filter:blur(4px);padding:20px">
   <div style="background:#fff;border-radius:16px;max-width:460px;width:100%;padding:34px 30px;text-align:center;box-shadow:var(--sh-lg)">
-    <div style="width:64px;height:64px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:32px">✓</div>
-    <h2 style="font-family:'DM Serif Display',serif;font-size:24px;color:var(--navy);margin-bottom:10px">Order Received!</h2>
-    <p style="color:#46586b;font-size:14px;line-height:1.65;margin-bottom:14px">Thank you for your order, <strong id="okName">researcher</strong>. Your order reference is <strong id="okRef">#PP-000000</strong>.</p>
-    <p style="color:#46586b;font-size:14px;line-height:1.65;margin-bottom:14px">Our team will contact you shortly via <strong>email or WhatsApp</strong> with the <strong><span id="okPay">Bank Transfer</span></strong> payment details required to complete your purchase. Your order will be processed once payment has been received.</p>
-    <p style="background:#eef4fb;border-radius:10px;padding:11px 14px;color:#46586b;font-size:12.5px;line-height:1.55;margin-bottom:18px">📧 A confirmation receipt is on its way to your email. If it doesn't arrive within a few minutes, please check your <strong>spam / junk</strong> folder.</p>
-    <a id="okWa" class="wa-start" style="text-decoration:none;margin-bottom:10px" href="#" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.6.2-.2.3-.7.9-.8 1-.2.2-.3.2-.6.1-1.7-.9-2.9-1.5-4-3.5-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.5C10 8.5 9.5 7.1 9.3 6.6c-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.3.3-1 .9-1 2.3s1 2.7 1.2 2.9c.1.2 2 3.1 5 4.3 1.8.8 2.5.9 3.4.7.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.1-1.4 0-.1-.2-.2-.5-.3z"/></svg>
-      Confirm via WhatsApp
-    </a>
-    <a href="index.html" class="btn-dark btn-block" style="display:block;text-decoration:none;margin-top:6px">Back to Home</a>
+    <div style="width:64px;height:64px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:32px" id="okIcon">💬</div>
+    <div id="okSend">
+      <h2 style="font-family:'DM Serif Display',serif;font-size:24px;color:var(--navy);margin-bottom:10px">One last step</h2>
+      <p style="color:#46586b;font-size:14px;line-height:1.65;margin-bottom:14px">Your order <strong class="okRef"></strong> is ready in WhatsApp. <strong>Press send there to place it.</strong> We only receive your order once you send it.</p>
+      <p style="color:#46586b;font-size:14px;line-height:1.65;margin-bottom:14px">We will reply on WhatsApp with the <strong class="okPay"></strong> payment details.</p>
+      <button type="button" id="okWa" class="wa-start" style="margin-bottom:10px;cursor:pointer">
+        <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.6.2-.2.3-.7.9-.8 1-.2.2-.3.2-.6.1-1.7-.9-2.9-1.5-4-3.5-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.5C10 8.5 9.5 7.1 9.3 6.6c-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.3.3-1 .9-1 2.3s1 2.7 1.2 2.9c.1.2 2 3.1 5 4.3 1.8.8 2.5.9 3.4.7.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.1-1.4 0-.1-.2-.2-.5-.3z"/></svg>
+        Open WhatsApp again
+      </button>
+      <button type="button" id="okSent" class="btn-dark btn-block" style="margin-top:6px">I have sent my order</button>
+      <button type="button" id="okBack" style="background:none;border:none;color:var(--blue);font:inherit;font-size:13px;font-weight:600;margin-top:14px;cursor:pointer">← Back to checkout</button>
+      <p style="color:var(--gray);font-size:12.5px;line-height:1.55;margin-top:12px">WhatsApp not opening? Message us on +33 7 58 56 35 17 with your items and delivery address.</p>
+    </div>
+    <div id="okDone" style="display:none">
+      <h2 style="font-family:'DM Serif Display',serif;font-size:24px;color:var(--navy);margin-bottom:10px">Thank you!</h2>
+      <p style="color:#46586b;font-size:14px;line-height:1.65;margin-bottom:14px">Please keep your order reference: <strong class="okRef"></strong>.</p>
+      <p style="color:#46586b;font-size:14px;line-height:1.65;margin-bottom:14px">We will reply on WhatsApp with the <strong class="okPay"></strong> payment details. Your order is processed once payment has been received.</p>
+      <a href="index.html" class="btn-dark btn-block" style="display:block;text-decoration:none;margin-top:6px">Back to Home</a>
+    </div>
   </div>
 </div>
 </main>
@@ -129,21 +134,21 @@
   <div class="ft-top">
     <div><div class="logo-nm" style="font-size:24px;color:#fff;margin-bottom:10px">Pure<em style="color:#00c8b4;font-style:normal">Peptides</em></div>
       <p class="ft-disc"><strong>Disclaimer:</strong> All products are strictly for <strong>research purposes only</strong> — not for human use. Not medical products.</p>
-      <p class="ft-disc" style="margin-top:10px"><strong>Contact:</strong> <a href="mailto:sales@europemeds.com" style="color:#00c8b4">sales@europemeds.com</a><br><strong>WhatsApp:</strong> <a href="https://wa.me/33758563517" style="color:#00c8b4" target="_blank" rel="noopener">+33 7 58 56 35 17</a></p>
+      <p class="ft-disc" style="margin-top:10px"><strong>WhatsApp:</strong> <a href="https://wa.me/33758563517" style="color:#00c8b4" target="_blank" rel="noopener">+33 7 58 56 35 17</a></p>
     </div>
     <div><div class="ft-ct">Information</div><div class="ft-lk"><a href="index.html#about">About Us</a><a href="faq.html">FAQ</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a></div></div>
     <div><div class="ft-ct">My Account</div><div class="ft-lk"><a href="order-status.html">Order Status</a><a href="checkout.html">Checkout</a><a href="returns.html">Returns</a><a href="calculator.html">Peptide Calculator</a></div></div>
-    <div><div class="ft-ct">Customer Service</div><div class="ft-lk"><a href="mailto:sales@europemeds.com">Contact Us</a><a href="delivery.html">Delivery Information</a><a href="https://wa.me/33758563517" target="_blank" rel="noopener">WhatsApp Chat</a></div></div>
+    <div><div class="ft-ct">Customer Service</div><div class="ft-lk"><a href="delivery.html">Delivery Information</a><a href="https://wa.me/33758563517" target="_blank" rel="noopener">WhatsApp Chat</a></div></div>
   </div>
   <hr class="ft-hr">
-  <div class="ft-bot">For all orders and inquiries, contact <a href="mailto:sales@europemeds.com">sales@europemeds.com</a> · WhatsApp <a href="https://wa.me/33758563517" target="_blank" rel="noopener">+33 7 58 56 35 17</a><br>© 2012–2025 PurePeptides™ | Company No. 08033431 | VAT No. 271775577</div>
+  <div class="ft-bot">For all orders and inquiries, contact us on WhatsApp <a href="https://wa.me/33758563517" target="_blank" rel="noopener">+33 7 58 56 35 17</a><br>© 2012–2025 PurePeptides™ | Company No. 08033431 | VAT No. 271775577</div>
 </footer>
 <script src="assets/shared.js"></script>
 <script>
 const CUR={GBP:{s:'£',r:1},EUR:{s:'€',r:1.17},USD:{s:'$',r:1.26}};
 const MIN_ORDER_EUR=100; // minimum order value in euros
 function eurShort(v){return '€'+v.toFixed(2);}
-let cart={},curC='GBP',curSet=false,sending=false,pendingRef=null;
+let cart={},curC='GBP',curSet=false,pendingRef=null,waUrl='';
 try{const s=JSON.parse(localStorage.getItem('pp_cart')||'{}');cart=s.items||{};curC=CUR[s.cur]?s.cur:'GBP';curSet=!!s.curSet;}catch(e){}
 function eurPrice(p){return p.priceEUR||p.priceGBP*CUR.EUR.r;}
 function unit(p){return curC==='EUR'?eurPrice(p):p.priceGBP*CUR[curC].r;}
@@ -173,7 +178,6 @@ renderSummary();
 function orderRef(){return '#PP-'+Math.floor(100000+Math.random()*900000);}
 document.getElementById('coForm').addEventListener('submit',function(e){
   e.preventDefault();
-  if(sending)return;
   let ok=true;
   this.querySelectorAll('[required]').forEach(f=>{
     const bad=!f.value.trim()||(f.type==='email'&&!/^[^@]+@[^@]+\.[^@]+$/.test(f.value));
@@ -187,83 +191,43 @@ document.getElementById('coForm').addEventListener('submit',function(e){
     document.getElementById('coMinNote').scrollIntoView({behavior:'smooth',block:'center'});
     return;
   }
-  const fd=new FormData(this);
-  const ref=pendingRef||(pendingRef=orderRef()); // a retry keeps the same reference
-  const payMethod=fd.get('payment')||'Bank Transfer';
-  const items=Object.values(cart).map(i=>i.product.name+' x'+i.qty).join(', ');
-  const itemsDetailed=Object.values(cart).map(i=>'• '+i.product.name+'  ×'+i.qty+'  = '+fmt(unit(i.product)*i.qty)).join('\n');
-  const total=cartTotal();
-  const fullName=(fd.get('firstName')+' '+fd.get('lastName')).trim();
-  document.getElementById('okName').textContent=fd.get('firstName')||'researcher';
-  document.getElementById('okRef').textContent=ref;
-  const okPayEl=document.getElementById('okPay');if(okPayEl)okPayEl.textContent=payMethod;
-  const waDetails=' Name: '+fullName+'. Items: '+items+'. Total: '+fmt(total)+'. Payment method: '+payMethod+'. Please send the payment details.';
-  const waLink=m=>'https://wa.me/33758563517?text='+encodeURIComponent(m+waDetails);
-  document.getElementById('okWa').href=waLink('Hello PurePeptides! I have placed order '+ref+'.');
-  document.getElementById('failWa').href=waLink('Hello PurePeptides! The website could not send my order '+ref+', so I am sending it here.');
-  document.getElementById('failRef').textContent=ref;
-  // Email the order to the shop (FormSubmit). The order only counts as received once FormSubmit accepts it.
-    const custEmail=fd.get('email')||'';
-    const addr=[fd.get('addr1'),fd.get('addr2'),fd.get('city'),fd.get('zip'),fd.get('country')].filter(x=>x&&x.trim()).join(', ');
-    // Personalised receipt sent automatically to the customer (FormSubmit autoresponder)
-    const receipt=
-      'Hi '+(fd.get('firstName')||'there')+',\n\n'+
-      'Thank you for your order with PurePeptides! This email confirms we have received it.\n\n'+
-      '────────────────────\n'+
-      'ORDER CONFIRMATION\n'+
-      '────────────────────\n'+
-      'Reference: '+ref+'\n'+
-      'Date: '+new Date().toLocaleString()+'\n\n'+
-      'Items:\n'+itemsDetailed+'\n\n'+
-      'Order total: '+fmt(total)+'\n'+
-      'Payment method: '+payMethod+'\n\n'+
-      'Delivery to:\n'+fullName+'\n'+addr+'\n\n'+
-      '────────────────────\n'+
-      'WHAT HAPPENS NEXT\n'+
-      '────────────────────\n'+
-      'Our team will contact you shortly by email or WhatsApp with the '+payMethod+' payment details needed to complete your purchase. Your order will be processed once payment has been received.\n\n'+
-      'Questions? Just reply to this email, or message us on WhatsApp at +33 7 58 56 35 17.\n\n'+
-      'PurePeptides — Research Grade · Est. 2012\n'+
-      'For research use only. Not for human consumption.';
-    const btn=this.querySelector('button[type="submit"]'),btnText=btn.textContent,fail=document.getElementById('coFail');
-    fail.style.display='none';sending=true;btn.disabled=true;btn.textContent='Sending your order…';
-    const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),20000);
-    fetch('https://formsubmit.co/ajax/sales@europemeds.com',{
-      method:'POST',signal:ctl.signal,
-      headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({
-        _subject:'🧪 New Order '+ref+' — PurePeptides',
-        _template:'table',
-        _captcha:'false',
-        _autoresponse:receipt,
-        'Order Reference':ref,
-        'Date':new Date().toLocaleString(),
-        'Customer Name':fullName,
-        'email':custEmail,
-        'Phone / WhatsApp':fd.get('phone')||'',
-        'Delivery Address':addr,
-        'Preferred Contact':fd.get('contactPref')||'',
-        'Payment Method':payMethod,
-        'Items':itemsDetailed,
-        'Order Total':fmt(total),
-        'Order Notes':fd.get('notes')||'—'
-      })
-    }).then(r=>r.json()).then(j=>{if(String(j.success)!=='true')throw new Error(j.message||'not accepted');}) // failures come back as HTTP 200 with success:"false"
-    .then(orderSent,orderFailed).finally(()=>{clearTimeout(timer);sending=false;btn.disabled=false;btn.textContent=btnText;});
-  function orderFailed(){fail.style.display='block';fail.scrollIntoView({behavior:'smooth',block:'center'});} // cart is kept so the customer can retry
-  function orderSent(){
-  // Save order + clear cart
-  try{
-    const orders=JSON.parse(localStorage.getItem('pp_orders')||'{}');
-    orders[ref]={ref,date:new Date().toISOString(),name:fullName,email:fd.get('email'),items,total:fmt(total),payment:payMethod,status:'received'};
-    localStorage.setItem('pp_orders',JSON.stringify(orders));
-    localStorage.setItem('pp_last_order',ref);
-    localStorage.setItem('pp_cart',JSON.stringify({items:{},cur:curC,curSet}));
-    cart={};renderSummary();
-  }catch(e){}
-  pendingRef=null;
+  const fd=new FormData(this),val=k=>(fd.get(k)||'').trim();
+  const ref=pendingRef||(pendingRef=orderRef()); // stays the same until the order is sent
+  const payMethod=val('payment')||'Bank Transfer';
+  const fullName=(val('firstName')+' '+val('lastName')).trim();
+  // Orders go to WhatsApp while there is no working order email address.
+  const msg=['Hello PurePeptides! I would like to place this order.','','Order: '+ref]
+    .concat(Object.values(cart).map(i=>'• '+i.product.name+' x'+i.qty+' = '+fmt(unit(i.product)*i.qty)))
+    .concat(['Total: '+fmt(cartTotal()),'Payment method: '+payMethod,'','Name: '+fullName,
+      'Deliver to: '+['addr1','addr2','city','zip','country'].map(val).filter(Boolean).join(', '),
+      'Phone: '+val('phone'),'Email: '+val('email'),'Preferred contact: '+val('contactPref')])
+    .concat(val('notes')?['Notes: '+val('notes')]:[])
+    .concat(['','Please send me the payment details.']).join('\n');
+  waUrl='https://wa.me/33758563517?text='+encodeURIComponent(msg);
+  document.querySelectorAll('.okRef').forEach(e=>e.textContent=ref);
+  document.querySelectorAll('.okPay').forEach(e=>e.textContent=payMethod);
+  document.getElementById('okIcon').textContent='💬';document.getElementById('okSend').style.display='block';document.getElementById('okDone').style.display='none';
   document.getElementById('ok').style.display='flex';
-  }
+  showChat(false); // on phones the chat greeting covers the buttons in this panel
+  openWhatsApp();
+});
+// A button, not a link: Google Analytics records the address of outbound links, and this one holds customer details.
+function openWhatsApp(){const w=window.open(waUrl,'_blank');if(w)w.opener=null;}
+document.getElementById('okWa').addEventListener('click',openWhatsApp);
+document.getElementById('okBack').addEventListener('click',()=>{document.getElementById('ok').style.display='none';showChat(true);});
+function showChat(on){try{Tawk_API[on?'showWidget':'hideWidget']();}catch(e){}}
+// WhatsApp cannot tell us whether the message was sent, so the cart is only cleared when the customer says so.
+document.getElementById('okSent').addEventListener('click',()=>{
+  try{
+    const form=new FormData(document.getElementById('coForm')),orders=JSON.parse(localStorage.getItem('pp_orders')||'{}');
+    orders[pendingRef]={ref:pendingRef,date:new Date().toISOString(),name:(form.get('firstName')+' '+form.get('lastName')).trim(),email:form.get('email'),
+      items:Object.values(cart).map(i=>i.product.name+' x'+i.qty).join(', '),total:fmt(cartTotal()),payment:form.get('payment'),status:'sent-whatsapp'};
+    localStorage.setItem('pp_orders',JSON.stringify(orders));
+    localStorage.setItem('pp_last_order',pendingRef);
+    localStorage.setItem('pp_cart',JSON.stringify({items:{},cur:curC,curSet}));
+  }catch(e){}
+  cart={};pendingRef=null;waUrl='';renderSummary();
+  document.getElementById('okIcon').textContent='✓';document.getElementById('okSend').style.display='none';document.getElementById('okDone').style.display='block';
 });
 </script>
 </body></html>
